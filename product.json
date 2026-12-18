@@ -1,0 +1,53 @@
+{
+  "name": "PetNest",
+  "shortName": "PetNest",
+  "tagline": "Local-first pet care log with due reminders and AI care tips",
+  "description": "Log feeding, vaccination, weight and care notes for your pets in one local place, see what is due soon, and bring your own Gemini key for AI care tips built from your own records. All data stays on your device. No servers, no accounts, no telemetry.",
+  "theme": "#b45309",
+  "category": "Productivity",
+  "price": 16.99,
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "heart",
+  "free": { "text": "Keep one pet profile, log unlimited care records and due reminders, plus up to ~20 AI care tips per month", "aiLimit": "up to ~20 AI care tips per month" },
+  "pro": { "text": "Everything in Free, unlimited pets, unlimited AI care tips and CSV export of your whole care log", "price": "$16.99 once" },
+  "features": [
+    "Pet profiles with name, species, breed, birth date, colour and notes",
+    "Care records: feeding, vaccination, weight and free-text care notes",
+    "Due-soon list from the next-due date you set on each record",
+    "Weight trend over time for each pet",
+    "AI care tips from your own care log (bring your own Gemini key)",
+    "CSV export of your care log (Pro)",
+    "All data stays on your device (IndexedDB, offline first)",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB); nothing is uploaded" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini - we are not in the middle" },
+    { "label": "Reminders", "value": "Due-soon list from next-due dates you set yourself" },
+    { "label": "Price", "value": "$16.99 one-time (Pro); Free tier with soft limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "PetNest vs subscription pet apps",
+    "headers": ["PetNest", "Subscription pet apps"],
+    "rows": [
+      ["$16.99 once", "$3-8/month"],
+      ["100% on-device care log", "Cloud account required"],
+      ["AI care tips with your own key", "AI bundled in the subscription"]
+    ]
+  },
+  "faq": [
+    { "q": "Where is my pet data stored?", "a": "On your device in IndexedDB. Nothing is uploaded, and the app works offline." },
+    { "q": "How do the AI care tips work?", "a": "They use a bring-your-own-key model. Your recent care records are sent straight from your browser to the provider you configure (Gemini); we are not in the middle and we do not store the request." },
+    { "q": "Is this veterinary advice?", "a": "No. PetNest is a pet care logging and reminder tool. It is not a veterinary service and does not diagnose, treat, or prescribe for animals. AI care tips are generated from your own records and are informational only. If your pet is sick, injured, or has a health concern, contact your veterinarian." },
+    { "q": "Is there a free version?", "a": "Yes - one pet profile, unlimited care records and due reminders are free, plus up to ~20 AI care tips per month. Pro unlocks unlimited pets, unlimited AI and CSV export." },
+    { "q": "How much is Pro?", "a": "$16.99 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + a fully on-device pet care log + due reminders + AI care tips from your own records.",
+  "keywords": ["pet care", "pet log", "pet records", "vaccination reminder", "feeding log", "weight tracker", "pet owner", "care notes", "local", "offline", "privacy", "ai care tips"],
+  "jsonldType": "SoftwareApplication",
+  "social": "PetNest: log pet care locally - feeding, vaccinations, weight, due reminders and AI care tips, $16.99 once.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": []
+}
