@@ -241,7 +241,7 @@ export function makePetnest(config, ctx) {
         '<div class="item"><b>' + esc(r.type) + '</b> <span class="muted small">' + esc(r.dateISO || '') + (r.value ? ' - ' + esc(r.value) : '') + (r.dueISO ? ' (due ' + esc(r.dueISO) + ')' : '') + (r.note ? ' - ' + esc(r.note) : '') + '</span>' +
         '<span class="grow"></span><button class="ghost" data-delr="' + esc(r.id) + '">Delete</button></div>').join('');
       box.querySelectorAll('[data-delr]').forEach((b) => {
-        b.addEventListener('click', async () => { await api.removeRecord(b.dataset.delr); await render(el); });
+        b.addEventListener('click', async () => { await api.removeRecord(Number(b.dataset.delr)); await render(el); });
       });
     }
     async function renderDue() {
