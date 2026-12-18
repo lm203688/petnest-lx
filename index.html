@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Log feeding, vaccination, weight and care notes for your pets in one local place, see what is due soon, and bring your own Gemini key for AI care tips built from your own records. All data stays on your device. No servers, no accounts, no telemetry." />
+  <title>PetNest — Local-first pet care log with due reminders and AI care tips</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#b45309" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>PetNest</h1>
+        <p class="tagline">Local-first pet care log with due reminders and AI care tips</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">PetNest — Local-first pet care log with due reminders and AI care tips. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "PetNest",
+  "modules": [
+    "db",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "petnest",
+    "pro"
+  ],
+  "primaryTab": "petnest",
+  "modulesCfg": {
+    "db": {
+      "name": "petnest",
+      "version": 1,
+      "stores": [
+        {
+          "name": "pets",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "name",
+              "keyPath": "name"
+            }
+          ]
+        },
+        {
+          "name": "records",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "petId",
+              "keyPath": "petId"
+            },
+            {
+              "name": "dateISO",
+              "keyPath": "dateISO"
+            }
+          ]
+        }
+      ]
+    },
+    "settings": {
+      "storageKey": "petnest_ai_key",
+      "providers": [
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
+      ]
+    },
+    "limit": {
+      "prefix": "petnest_ai_",
+      "max": 20
+    },
+    "petnest": {
+      "maxFreePets": 1,
+      "dueDays": 7
+    }
+  },
+  "ai": {
+    "required": [
+      "summary",
+      "watchFor",
+      "tips"
+    ],
+    "prompt": "You are a pet care assistant. Based on the pet profile and care records below, write brief AI care tips for the next few weeks: routine feeding and care notes, what to watch for, and when to contact a vet. Use only the records provided; do not invent records. Do not give veterinary, diagnostic, medication, or treatment advice, and do not claim to diagnose. For any health concern, recommend contacting a veterinarian. Respond with JSON only: {\"summary\":\"2-4 sentences\",\"watchFor\":[\"thing to watch for with reason\"],\"tips\":[\"tip 1\",\"tip 2\"]}. Return JSON only.",
+    "mock": {
+      "summary": "Care tips generated from your own pet care log (demo). It reflects your records only and is not veterinary advice.",
+      "watchFor": [
+        "Vaccination due soon for Max - renew it before the due date."
+      ],
+      "tips": [
+        "Log feeding at the same time each day so the record shows a steady pattern.",
+        "Weigh Max monthly and log it to watch the trend."
+      ]
+    }
+  },
+  "vendorFsrs": false,
+  "vendorPdfjs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01ma2xpcgbsgk1wkvkbggp1e04&product=petnest",
+  "proKey": "petnest",
+  "proPrice": "16.99",
+  "about": {
+    "name": "PetNest",
+    "body": "<p>PetNest is a local-first pet care log. Keep pet profiles, log feeding, vaccination, weight and care notes, and see what is due soon from the next-due dates you set yourself. No accounts, no servers, no telemetry.</p><h3>AI</h3><p>AI care tips use a bring-your-own-key model: requests go directly from your browser to the provider you configure (Gemini in v1). We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan includes one pet profile, unlimited care records and due reminders, and up to ~20 AI care tips per month (soft limit). Pro removes the AI limit, unlocks unlimited pets and adds CSV export.</p><h3>Scope</h3><p>PetNest is a pet care logging and reminder tool. It is not a veterinary service and does not diagnose, treat, or prescribe for animals. AI care tips are generated from your own records and are informational only. If your pet is sick, injured, or has a health concern, contact your veterinarian. v1 does not include a pet marketplace, pet sitting or boarding bookings, veterinary records sync, a pet insurance add-on, or a mobile native app.</p>"
+  }
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>
