@@ -60,11 +60,11 @@
     "mock": {
       "summary": "Care tips generated from your own pet care log (demo). It reflects your records only and is not veterinary advice.",
       "watchFor": [
-        "Vaccination due soon for Max - renew it before the due date."
+        "A vaccination due date is coming up - renew it before the due date."
       ],
       "tips": [
         "Log feeding at the same time each day so the record shows a steady pattern.",
-        "Weigh Max monthly and log it to watch the trend."
+        "Weigh your pet monthly and log it to track the trend."
       ]
     }
   },
