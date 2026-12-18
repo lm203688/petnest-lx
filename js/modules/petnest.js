@@ -165,6 +165,7 @@ export function makePetnest(config, ctx) {
 
   /* ---------- UI ---------- */
   async function render(el) {
+    const api = el.__api;
     const pets = await listPets();
     const monthLeft = aiLimit.remaining();
     const petSel = pets.length
