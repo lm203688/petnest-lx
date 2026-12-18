@@ -147,6 +147,7 @@ export function makePetnest(config, ctx) {
 
   /* ---------- CSV export (Pro) ---------- */
   async function csvExport() {
+    if (!isPro()) return { ok: false, error: 'CSV export is a Pro feature. Upgrade to Pro to export your care log.' };
     const pets = await listPets();
     const nameOf = {};
     pets.forEach((p) => { nameOf[String(p.id)] = p.name; });
@@ -284,7 +285,7 @@ export function makePetnest(config, ctx) {
     });
     q('[data-x="exp"]').addEventListener('click', async () => {
       const r = await api.csvExport();
-      q('[data-x="notice"]').textContent = 'Exported ' + r.count + ' records to ' + r.file + '.';
+      q('[data-x="notice"]').textContent = r.ok ? 'Exported ' + r.count + ' records to ' + r.file + '.' : r.error;
     });
 
     await renderPets();
